@@ -54,6 +54,8 @@ function MousePage() {
     const lm = p.hands[0];
     if (!lm) {
       setPinching(false);
+      setScrolling("");
+      scrollAnchor.current = null;
       return;
     }
     const settings = readSettings();
@@ -72,7 +74,27 @@ function MousePage() {
     setCursor(pos);
 
     const scale = dist(lm[0], lm[9]) || 1;
-    const isPinch = dist(lm[4], lm[8]) / scale < 0.38 && fingersUp(lm)[1];
+    const [, indexUp, middleUp, ringUp, pinkyUp] = fingersUp(lm);
+
+    // Two-finger scroll: index + middle up, ring + pinky down.
+    const scrollPose = indexUp && middleUp && !ringUp && !pinkyUp;
+    if (scrollPose) {
+      if (scrollAnchor.current === null) scrollAnchor.current = pos.y;
+      const delta = pos.y - scrollAnchor.current;
+      if (Math.abs(delta) > 2) {
+        window.scrollBy({ top: delta * 6, behavior: "auto" });
+        setScrolling(delta > 0 ? "down" : "up");
+      } else {
+        setScrolling("");
+      }
+      setPinching(false);
+      wasPinching.current = false;
+      return;
+    }
+    scrollAnchor.current = null;
+    setScrolling("");
+
+    const isPinch = dist(lm[4], lm[8]) / scale < 0.38 && indexUp;
     setPinching(isPinch);
 
     if (isPinch && !wasPinching.current) {
@@ -94,6 +116,7 @@ function MousePage() {
     }
     wasPinching.current = isPinch;
   }, []);
+
 
   const remaining = targets.filter((t) => !t.hit).length;
 
