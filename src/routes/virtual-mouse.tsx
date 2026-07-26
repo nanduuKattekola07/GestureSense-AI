@@ -41,8 +41,11 @@ function MousePage() {
   const [pinching, setPinching] = useState(false);
   const [clicks, setClicks] = useState(0);
   const [targets, setTargets] = useState<Target[]>(makeTargets);
+  const [pageMode, setPageMode] = useState(false);
   const smoothed = useRef({ x: 50, y: 50 });
   const wasPinching = useRef(false);
+  const pageModeRef = useRef(false);
+  pageModeRef.current = pageMode;
 
   const onResult = useCallback((p: VisionPayload) => {
     const lm = p.hands[0];
@@ -72,11 +75,19 @@ function MousePage() {
     if (isPinch && !wasPinching.current) {
       setClicks((c) => c + 1);
       logActivity("mouse", "click");
-      setTargets((ts) =>
-        ts.map((t) =>
-          !t.hit && Math.hypot(t.x - pos.x, t.y - pos.y) < 9 ? { ...t, hit: true } : t,
-        ),
-      );
+      if (pageModeRef.current) {
+        // Click whatever real element sits under the on-screen cursor.
+        const cx = (pos.x / 100) * window.innerWidth;
+        const cy = (pos.y / 100) * window.innerHeight;
+        const el = document.elementFromPoint(cx, cy) as HTMLElement | null;
+        el?.click();
+      } else {
+        setTargets((ts) =>
+          ts.map((t) =>
+            !t.hit && Math.hypot(t.x - pos.x, t.y - pos.y) < 9 ? { ...t, hit: true } : t,
+          ),
+        );
+      }
     }
     wasPinching.current = isPinch;
   }, []);
@@ -90,6 +101,48 @@ function MousePage() {
         title="Virtual Mouse"
         description="Your index fingertip becomes the pointer. Pinch thumb and index together to click the targets."
       />
+
+      {pageMode && (
+        <div
+          aria-hidden
+          className="pointer-events-none fixed z-[100] -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-background transition-[width,height,background-color]"
+          style={{
+            left: `${cursor.x}vw`,
+            top: `${cursor.y}vh`,
+            width: pinching ? 16 : 28,
+            height: pinching ? 16 : 28,
+            backgroundColor: pinching
+              ? "var(--accent)"
+              : "color-mix(in oklab, var(--primary) 75%, transparent)",
+          }}
+        />
+      )}
+
+      <div className="panel mb-4 flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+        <div>
+          <p className="text-sm font-semibold">Control the whole window</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Move the pointer across the entire page and pinch to click real buttons
+            and links, instead of only the practice area.
+          </p>
+        </div>
+        <button
+          role="switch"
+          aria-checked={pageMode}
+          aria-label="Control the whole window"
+          onClick={() => setPageMode((v) => !v)}
+          className={`h-6 w-11 shrink-0 rounded-full border transition ${
+            pageMode ? "border-primary bg-primary/80" : "border-border bg-secondary"
+          }`}
+        >
+          <span
+            className={`block h-4.5 w-4.5 rounded-full bg-background transition-transform ${
+              pageMode ? "translate-x-5.5" : "translate-x-0.5"
+            }`}
+          />
+        </button>
+      </div>
+
 
       <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-4">
