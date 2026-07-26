@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "sdk_version": "0.24.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "gesturesense-mcp",
+      "version": "0.1.0",
+      "title": "GestureSense MCP"
+    },
+    "tools": [
+      {
+        "name": "list_modules",
+        "title": "List vision modules",
+        "description": "List the GestureSense vision modules, their routes and what each one recognizes.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "classify_gesture",
+        "title": "Classify hand gesture",
+        "description": "Classify a set of 21 MediaPipe hand landmarks into a gesture such as fist, open palm, peace, point or OK.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "landmarks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "default": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ]
+              },
+              "description": "21 normalized MediaPipe hand landmarks, in MediaPipe index order."
+            }
+          },
+          "required": [
+            "landmarks"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "classify_sign",
+        "title": "Classify finger-spelling sign",
+        "description": "Classify 21 MediaPipe hand landmarks into a static finger-spelling letter shape (A, B, D, I, U, V, Y, open hand).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "landmarks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "default": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ]
+              },
+              "description": "21 normalized MediaPipe hand landmarks, in MediaPipe index order."
+            }
+          },
+          "required": [
+            "landmarks"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "score_emotion",
+        "title": "Score emotion from blendshapes",
+        "description": "Map MediaPipe face blendshape scores to happy, sad, surprised, angry and neutral, returning the dominant emotion.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "blendshapes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "categoryName": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "categoryName",
+                  "score"
+                ]
+              },
+              "description": "MediaPipe face blendshape categories, e.g. [{ categoryName: 'mouthSmileLeft', score: 0.8 }]."
+            }
+          },
+          "required": [
+            "blendshapes"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
