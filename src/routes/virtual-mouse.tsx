@@ -42,15 +42,20 @@ function MousePage() {
   const [clicks, setClicks] = useState(0);
   const [targets, setTargets] = useState<Target[]>(makeTargets);
   const [pageMode, setPageMode] = useState(false);
+  const [scrolling, setScrolling] = useState<"" | "up" | "down">("");
   const smoothed = useRef({ x: 50, y: 50 });
   const wasPinching = useRef(false);
+  const scrollAnchor = useRef<number | null>(null);
   const pageModeRef = useRef(false);
   pageModeRef.current = pageMode;
+
 
   const onResult = useCallback((p: VisionPayload) => {
     const lm = p.hands[0];
     if (!lm) {
       setPinching(false);
+      setScrolling("");
+      scrollAnchor.current = null;
       return;
     }
     const settings = readSettings();
@@ -69,7 +74,27 @@ function MousePage() {
     setCursor(pos);
 
     const scale = dist(lm[0], lm[9]) || 1;
-    const isPinch = dist(lm[4], lm[8]) / scale < 0.38 && fingersUp(lm)[1];
+    const [, indexUp, middleUp, ringUp, pinkyUp] = fingersUp(lm);
+
+    // Two-finger scroll: index + middle up, ring + pinky down.
+    const scrollPose = indexUp && middleUp && !ringUp && !pinkyUp;
+    if (scrollPose) {
+      if (scrollAnchor.current === null) scrollAnchor.current = pos.y;
+      const delta = pos.y - scrollAnchor.current;
+      if (Math.abs(delta) > 2) {
+        window.scrollBy({ top: delta * 6, behavior: "auto" });
+        setScrolling(delta > 0 ? "down" : "up");
+      } else {
+        setScrolling("");
+      }
+      setPinching(false);
+      wasPinching.current = false;
+      return;
+    }
+    scrollAnchor.current = null;
+    setScrolling("");
+
+    const isPinch = dist(lm[4], lm[8]) / scale < 0.38 && indexUp;
     setPinching(isPinch);
 
     if (isPinch && !wasPinching.current) {
@@ -91,6 +116,7 @@ function MousePage() {
     }
     wasPinching.current = isPinch;
   }, []);
+
 
   const remaining = targets.filter((t) => !t.hit).length;
 
@@ -166,8 +192,9 @@ function MousePage() {
             />
             <div className="absolute bottom-3 left-4 label-mono">
               x {cursor.x.toFixed(1)} · y {cursor.y.toFixed(1)} ·{" "}
-              {pinching ? "click" : "hover"}
+              {scrolling ? `scroll ${scrolling}` : pinching ? "click" : "hover"}
             </div>
+
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="label-mono">
@@ -188,9 +215,11 @@ function MousePage() {
         <div className="space-y-4">
           <CameraStage mode="hands" numHands={1} onResult={onResult} />
           <div className="panel px-5 py-5 text-sm text-muted-foreground">
-            Pointer smoothing is configurable in Settings. Higher smoothing feels
-            calmer but adds latency.
+            Raise index + middle fingers (ring and pinky down) and move your hand
+            up or down to scroll the page — the further you move, the faster it
+            scrolls. Pointer smoothing is configurable in Settings.
           </div>
+
         </div>
       </div>
     </AppShell>
