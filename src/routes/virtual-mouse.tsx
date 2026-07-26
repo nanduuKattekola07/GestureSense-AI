@@ -192,8 +192,9 @@ function MousePage() {
             />
             <div className="absolute bottom-3 left-4 label-mono">
               x {cursor.x.toFixed(1)} · y {cursor.y.toFixed(1)} ·{" "}
-              {pinching ? "click" : "hover"}
+              {scrolling ? `scroll ${scrolling}` : pinching ? "click" : "hover"}
             </div>
+
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="label-mono">
