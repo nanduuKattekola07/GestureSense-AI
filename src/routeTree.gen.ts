@@ -9,8 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VirtualMouseRouteImport } from './routes/virtual-mouse'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SignLanguageRouteImport } from './routes/sign-language'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as GestureRouteImport } from './routes/gesture'
+import { Route as EmotionRouteImport } from './routes/emotion'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 
+const VirtualMouseRoute = VirtualMouseRouteImport.update({
+  id: '/virtual-mouse',
+  path: '/virtual-mouse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignLanguageRoute = SignLanguageRouteImport.update({
+  id: '/sign-language',
+  path: '/sign-language',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GestureRoute = GestureRouteImport.update({
+  id: '/gesture',
+  path: '/gesture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmotionRoute = EmotionRouteImport.update({
+  id: '/emotion',
+  path: '/emotion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +61,130 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emotion': typeof EmotionRoute
+  '/gesture': typeof GestureRoute
+  '/settings': typeof SettingsRoute
+  '/sign-language': typeof SignLanguageRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/virtual-mouse': typeof VirtualMouseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emotion': typeof EmotionRoute
+  '/gesture': typeof GestureRoute
+  '/settings': typeof SettingsRoute
+  '/sign-language': typeof SignLanguageRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/virtual-mouse': typeof VirtualMouseRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emotion': typeof EmotionRoute
+  '/gesture': typeof GestureRoute
+  '/settings': typeof SettingsRoute
+  '/sign-language': typeof SignLanguageRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/virtual-mouse': typeof VirtualMouseRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/emotion'
+    | '/gesture'
+    | '/settings'
+    | '/sign-language'
+    | '/sitemap.xml'
+    | '/virtual-mouse'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/emotion'
+    | '/gesture'
+    | '/settings'
+    | '/sign-language'
+    | '/sitemap.xml'
+    | '/virtual-mouse'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/emotion'
+    | '/gesture'
+    | '/settings'
+    | '/sign-language'
+    | '/sitemap.xml'
+    | '/virtual-mouse'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  EmotionRoute: typeof EmotionRoute
+  GestureRoute: typeof GestureRoute
+  SettingsRoute: typeof SettingsRoute
+  SignLanguageRoute: typeof SignLanguageRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  VirtualMouseRoute: typeof VirtualMouseRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/virtual-mouse': {
+      id: '/virtual-mouse'
+      path: '/virtual-mouse'
+      fullPath: '/virtual-mouse'
+      preLoaderRoute: typeof VirtualMouseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-language': {
+      id: '/sign-language'
+      path: '/sign-language'
+      fullPath: '/sign-language'
+      preLoaderRoute: typeof SignLanguageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gesture': {
+      id: '/gesture'
+      path: '/gesture'
+      fullPath: '/gesture'
+      preLoaderRoute: typeof GestureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emotion': {
+      id: '/emotion'
+      path: '/emotion'
+      fullPath: '/emotion'
+      preLoaderRoute: typeof EmotionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +197,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  EmotionRoute: EmotionRoute,
+  GestureRoute: GestureRoute,
+  SettingsRoute: SettingsRoute,
+  SignLanguageRoute: SignLanguageRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  VirtualMouseRoute: VirtualMouseRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
