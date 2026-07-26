@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VirtualMouseRouteImport } from './routes/virtual-mouse'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SignLanguageRouteImport } from './routes/sign-language'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as GestureRouteImport } from './routes/gesture'
@@ -20,6 +21,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const VirtualMouseRoute = VirtualMouseRouteImport.update({
   id: '/virtual-mouse',
   path: '/virtual-mouse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignLanguageRoute = SignLanguageRouteImport.update({
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/gesture': typeof GestureRoute
   '/settings': typeof SettingsRoute
   '/sign-language': typeof SignLanguageRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/virtual-mouse': typeof VirtualMouseRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/gesture': typeof GestureRoute
   '/settings': typeof SettingsRoute
   '/sign-language': typeof SignLanguageRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/virtual-mouse': typeof VirtualMouseRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/gesture': typeof GestureRoute
   '/settings': typeof SettingsRoute
   '/sign-language': typeof SignLanguageRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/virtual-mouse': typeof VirtualMouseRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/gesture'
     | '/settings'
     | '/sign-language'
+    | '/sitemap.xml'
     | '/virtual-mouse'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/gesture'
     | '/settings'
     | '/sign-language'
+    | '/sitemap.xml'
     | '/virtual-mouse'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/gesture'
     | '/settings'
     | '/sign-language'
+    | '/sitemap.xml'
     | '/virtual-mouse'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   GestureRoute: typeof GestureRoute
   SettingsRoute: typeof SettingsRoute
   SignLanguageRoute: typeof SignLanguageRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VirtualMouseRoute: typeof VirtualMouseRoute
 }
 
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/virtual-mouse'
       fullPath: '/virtual-mouse'
       preLoaderRoute: typeof VirtualMouseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sign-language': {
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   GestureRoute: GestureRoute,
   SettingsRoute: SettingsRoute,
   SignLanguageRoute: SignLanguageRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   VirtualMouseRoute: VirtualMouseRoute,
 }
 export const routeTree = rootRouteImport
