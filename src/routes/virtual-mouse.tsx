@@ -215,9 +215,11 @@ function MousePage() {
         <div className="space-y-4">
           <CameraStage mode="hands" numHands={1} onResult={onResult} />
           <div className="panel px-5 py-5 text-sm text-muted-foreground">
-            Pointer smoothing is configurable in Settings. Higher smoothing feels
-            calmer but adds latency.
+            Raise index + middle fingers (ring and pinky down) and move your hand
+            up or down to scroll the page — the further you move, the faster it
+            scrolls. Pointer smoothing is configurable in Settings.
           </div>
+
         </div>
       </div>
     </AppShell>
