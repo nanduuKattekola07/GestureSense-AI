@@ -9,8 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as GestureRouteImport } from './routes/gesture'
+import { Route as EmotionRouteImport } from './routes/emotion'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 
+const GestureRoute = GestureRouteImport.update({
+  id: '/gesture',
+  path: '/gesture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmotionRoute = EmotionRouteImport.update({
+  id: '/emotion',
+  path: '/emotion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +37,61 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emotion': typeof EmotionRoute
+  '/gesture': typeof GestureRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emotion': typeof EmotionRoute
+  '/gesture': typeof GestureRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emotion': typeof EmotionRoute
+  '/gesture': typeof GestureRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/dashboard' | '/emotion' | '/gesture'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/dashboard' | '/emotion' | '/gesture'
+  id: '__root__' | '/' | '/dashboard' | '/emotion' | '/gesture'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  EmotionRoute: typeof EmotionRoute
+  GestureRoute: typeof GestureRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/gesture': {
+      id: '/gesture'
+      path: '/gesture'
+      fullPath: '/gesture'
+      preLoaderRoute: typeof GestureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emotion': {
+      id: '/emotion'
+      path: '/emotion'
+      fullPath: '/emotion'
+      preLoaderRoute: typeof EmotionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  EmotionRoute: EmotionRoute,
+  GestureRoute: GestureRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
