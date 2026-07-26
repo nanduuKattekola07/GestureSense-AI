@@ -42,10 +42,13 @@ function MousePage() {
   const [clicks, setClicks] = useState(0);
   const [targets, setTargets] = useState<Target[]>(makeTargets);
   const [pageMode, setPageMode] = useState(false);
+  const [scrolling, setScrolling] = useState<"" | "up" | "down">("");
   const smoothed = useRef({ x: 50, y: 50 });
   const wasPinching = useRef(false);
+  const scrollAnchor = useRef<number | null>(null);
   const pageModeRef = useRef(false);
   pageModeRef.current = pageMode;
+
 
   const onResult = useCallback((p: VisionPayload) => {
     const lm = p.hands[0];
