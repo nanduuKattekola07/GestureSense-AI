@@ -156,3 +156,69 @@ export const HAND_CONNECTIONS: [number, number][] = [
   [9, 13], [13, 14], [14, 15], [15, 16],
   [13, 17], [17, 18], [18, 19], [19, 20], [0, 17],
 ];
+
+/* ---------- everyday sign phrases (static approximations) ---------- */
+
+export const PHRASE_LIST = [
+  "Hello", "Thank You", "Please", "Good", "Help", "Yes", "No",
+  "Sorry", "I Love You", "You", "Okay", "Stop", "Bad",
+] as const;
+
+/**
+ * Recognises common everyday signs as whole words instead of letters.
+ * Uses hand shape plus the vertical zone of the hand in frame
+ * (top = near head, middle = near chin, bottom = near chest).
+ */
+export function classifyPhrase(lm: Landmark[]): GestureResult {
+  const [thumb, index, middle, ring, pinky] = fingersUp(lm);
+  const up = [thumb, index, middle, ring, pinky].filter(Boolean).length;
+  const scale = dist(lm[0], lm[9]) || 1;
+  const pinchRatio = dist(lm[4], lm[8]) / scale;
+  const spread = dist(lm[8], lm[12]) / scale;
+  // vertical zone from the middle-finger knuckle
+  const y = lm[9].y;
+  const zone = y < 0.34 ? "top" : y < 0.62 ? "mid" : "low";
+
+  if (pinchRatio < 0.32 && middle && ring && pinky)
+    return { name: "Okay", hint: "Thumb + index pinched", confidence: 0.88 };
+
+  if (up === 5) {
+    if (zone === "top")
+      return { name: "Hello", hint: "Open hand raised near your head", confidence: 0.86 };
+    if (zone === "mid")
+      return { name: "Thank You", hint: "Flat hand at chin level", confidence: 0.84 };
+    return { name: "Please", hint: "Flat hand at chest level", confidence: 0.84 };
+  }
+
+  if (up === 4 && !thumb)
+    return { name: "Stop", hint: "Four fingers up, thumb tucked", confidence: 0.8 };
+
+  if (thumb && index && !middle && !ring && pinky)
+    return { name: "I Love You", hint: "Thumb + index + pinky", confidence: 0.9 };
+
+  if (thumb && !index && !middle && !ring && !pinky) {
+    if (zone === "low")
+      return { name: "Help", hint: "Thumb up low, near your chest", confidence: 0.82 };
+    return { name: "Good", hint: "Thumb up", confidence: 0.88 };
+  }
+
+  if (!thumb && !index && !middle && !ring && pinky)
+    return { name: "Bad", hint: "Pinky only", confidence: 0.75 };
+
+  if (index && middle && !ring && !pinky) {
+    if (spread > 0.35)
+      return { name: "No", hint: "Index + middle spread, snap to thumb", confidence: 0.78 };
+    return { name: "You", hint: "Index + middle together", confidence: 0.72 };
+  }
+
+  if (index && !middle && !ring && !pinky)
+    return { name: "You", hint: "Pointing forward", confidence: 0.8 };
+
+  if (up === 0) {
+    if (zone === "low")
+      return { name: "Sorry", hint: "Fist circling on your chest", confidence: 0.78 };
+    return { name: "Yes", hint: "Fist nodding", confidence: 0.8 };
+  }
+
+  return { name: "—", hint: "Hold a steady sign", confidence: 0.3 };
+}
