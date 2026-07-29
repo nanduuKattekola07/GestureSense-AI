@@ -73,7 +73,7 @@ function SignPage() {
         <div className="space-y-4">
           <div className="panel px-5 py-6">
             <p className="label-mono">current sign</p>
-            <p className="mt-2 font-display text-5xl font-bold text-primary">{sign.name}</p>
+            <p className="mt-2 font-display text-4xl font-bold text-primary">{sign.name}</p>
             <p className="mt-1 text-sm text-muted-foreground">{sign.hint}</p>
             <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
               <div
