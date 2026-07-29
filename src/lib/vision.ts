@@ -222,3 +222,20 @@ export function classifyPhrase(lm: Landmark[]): GestureResult {
 
   return { name: "—", hint: "Hold a steady sign", confidence: 0.3 };
 }
+
+/** How to pose each supported sign, for the practice / test mode. */
+export const PHRASE_GUIDE: Record<string, string> = {
+  Hello: "Open hand, all five fingers up, raised near your head",
+  "Thank You": "Flat open hand held around chin level",
+  Please: "Flat open hand held at chest level",
+  Good: "Thumb up, other fingers closed, around chin level or higher",
+  Help: "Thumb up, other fingers closed, held low near your chest",
+  Yes: "Closed fist held around chin level or higher",
+  No: "Index + middle up and spread apart",
+  Sorry: "Closed fist held low near your chest",
+  "I Love You": "Thumb, index and pinky up, middle and ring folded",
+  You: "Index finger pointing forward",
+  Okay: "Thumb and index pinched, other three fingers open",
+  Stop: "Four fingers up, thumb tucked in",
+  Bad: "Pinky finger only, other fingers closed",
+};
